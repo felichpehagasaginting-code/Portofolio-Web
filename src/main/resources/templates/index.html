@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title th:text="${profile.nama} + ' — Software &amp; Edge AI Portfolio'">Felich — Software &amp; Edge AI Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2f20'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23cfeee0'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <main class="stage" id="stage">
+        <div class="frame d-fade" id="frame">
+            <!-- Hero Studio Backdrop Plate -->
+            <div class="plate" id="plate" aria-hidden="true">
+                <div class="studio-vignette"></div>
+                <div class="studio-desk">
+                    <div class="desk-surface"></div>
+                    <div class="desk-folder"></div>
+                    <div class="desk-mug"></div>
+                </div>
+            </div>
+
+            <!-- Giant Wordmark behind portrait (z:3) -->
+            <svg class="wm pre" id="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="wmGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                        <stop offset="50%" stop-color="#f1f5f3" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#d7e6de" stop-opacity="0.28"/>
+                    </linearGradient>
+                </defs>
+                <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmGrad)">FELICH</text>
+            </svg>
+
+            <!-- Hero Portrait Cutout / Studio Pedestal (z:4) -->
+            <div class="cut" id="cut">
+                <figure class="hero-portrait-stage">
+                    <div class="portrait-halo" aria-hidden="true"></div>
+                    <img th:src="@{${profile.foto}}" src="/images/foto.png"
+                         th:alt="'Foto profil ' + ${profile.nama}"
+                         class="hero-portrait-img" id="hero-portrait-img"
+                         width="460" height="540">
+                    <figcaption class="hero-bio-card">
+                        <div class="bio-kicker">
+                            <span th:text="'NIM ' + ${profile.nim}">NIM 202515026</span>
+                            <span>/</span>
+                            <span th:text="${profile.programStudi}">D4 Teknologi Rekayasa Perangkat Lunak</span>
+                        </div>
+                        <h1 class="bio-name" th:text="${profile.nama}">Felich Pehagasa Ginting</h1>
+                        <p class="bio-desc" id="hero-bio-desc" th:text="${profile.deskripsiSingkat}">Deskripsi singkat mahasiswa.</p>
+                        <button type="button" class="btn-bio-more" id="btn-bio-more" aria-expanded="false">Selengkapnya</button>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Hanging Lanyard ID Badge (z:5) -->
+            <div class="badge pre" id="badge">
+                <svg class="lanyard-svg" viewBox="0 0 582 1030" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- White lanyard strap -->
+                    <path d="M236 -20 L276 420 L306 420 L346 -20 Z" fill="#f4f6f5"/>
+                    <path d="M250 -20 L282 420 L300 420 L332 -20 Z" fill="#e4eae6" opacity="0.55"/>
+                    <!-- Silver swivel clip -->
+                    <rect x="272" y="410" width="38" height="22" rx="4" fill="#cfd6d2" stroke="#8a9690" stroke-width="2"/>
+                    <path d="M282 432 L282 466 C282 478 300 478 300 466 L300 432" stroke="#b9c3be" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="278" y="468" width="26" height="16" rx="4" fill="#dce2df" stroke="#8a9690" stroke-width="2"/>
+                    <!-- Clear plastic sleeve -->
+                    <rect x="152" y="484" width="278" height="468" rx="18" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+                    <rect x="256" y="498" width="70" height="10" rx="5" fill="#0b2f20" opacity="0.55"/>
+                    <!-- Inner white card base -->
+                    <rect x="172" y="524" width="238" height="404" rx="10" fill="#ffffff"/>
+                </svg>
+
+                <div class="card">
+                    <h4>ENGINEER<br>CARD</h4>
+                    <span class="yr">2026</span>
+                    <div class="role">D4 TRPL // 4TUNE.LABS</div>
+                    <div class="ph"
+                         th:style="'background-image:url(' + @{${profile.foto}} + ')'"
+                         style="background-image:url('/images/foto.png')"
+                         role="img"
+                         th:aria-label="'Foto ID ' + ${profile.nama}"></div>
+                    <div class="row"><span>NAME</span><b th:text="${profile.nama}">Felich Pehagasa Ginting</b></div>
+                    <div class="row"><span>NIM</span><b th:text="${profile.nim}">202515026</b></div>
+                    <div class="row"><span>FOCUS</span><b>FULL-STACK &amp; AI</b></div>
+                    <div class="row"><span>EMAIL</span><b th:text="${profile.email}">felich@mhs.cwe.ac.id</b></div>
+                </div>
+                <div class="hit" id="badge-hit" aria-hidden="true"></div>
+            </div>
+
+            <!-- Handwritten Script (z:6) -->
+            <div class="script pre" id="script">software-engineer</div>
+
+            <!-- Case Mode: Studio Laptop Plate (z:7) -->
+            <div class="caseplate" id="caseplate" aria-hidden="true">
+                <div class="laptop-rig">
+                    <div class="laptop-lid">
+                        <div class="laptop-camera"></div>
+                    </div>
+                    <div class="laptop-base">
+                        <div class="laptop-notch"></div>
+                    </div>
+                    <div class="laptop-shadow"></div>
+                </div>
+            </div>
+
+            <!-- Laptop Display Screen (z:8): Interactive Project Bookshelf & README Reader -->
+            <div class="screen" id="screen">
+                <div class="shelf-app" id="shelf-app">
+                    <header class="shelf-topbar">
+                        <div class="shelf-brand">
+                            <span class="shelf-kicker">FELICH ARCHIVE // PROYEK</span>
+                            <span class="shelf-count" id="shelf-count" th:text="${#lists.size(projects)} + ' BUKU'">3 BUKU</span>
+                        </div>
+                        <div class="shelf-actions">
+                            <button type="button" class="shelf-btn" id="btn-add-book">+ Tambah Proyek</button>
+                        </div>
+                    </header>
+
+                    <!-- Bookshelf Stage -->
+                    <div class="shelf-stage" id="shelf-stage">
+                        <div class="shelf-track" id="shelf-track" role="listbox" aria-label="Rak buku proyek">
+                            <article class="book-item"
+                                     th:each="project, iter : ${projects}"
+                                     th:classappend="${iter.index == 0} ? ' is-pulled' : ''"
+                                     th:attr="data-case-index=${iter.index},
+                                              data-id=${project.id},
+                                              data-judul=${project.judul},
+                                              data-deskripsi=${project.deskripsi},
+                                              data-teknologi=${project.teknologi},
+                                              data-tone=${iter.index % 5}"
+                                     tabindex="0"
+                                     role="option"
+                                     th:aria-selected="${iter.index == 0}">
+                                <div class="book-spine">
+                                    <span class="spine-vol" th:text="'VOL. 0' + ${iter.count}">VOL. 01</span>
+                                    <span class="spine-title" th:text="${project.judul}">SmartPemira</span>
+                                    <span class="spine-mark" th:text="'#' + ${project.id}">#1</span>
+                                </div>
+                                <div class="book-cover">
+                                    <div class="cover-top">
+                                        <span class="cover-vol" th:text="'PROYEK 0' + ${iter.count}">PROYEK 01</span>
+                                        <span class="cover-id" th:text="'ID #' + ${project.id}">ID #1</span>
+                                    </div>
+                                    <h3 class="cover-title" th:text="${project.judul}">Judul Proyek</h3>
+                                    <p class="cover-tech" th:text="${project.teknologi}">Spring Boot</p>
+                                    <button type="button" class="btn-open-readme" th:attr="data-open-index=${iter.index}">
+                                        Buka README &nearr;
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="shelf-ledge" aria-hidden="true"></div>
+                        <div class="shelf-caption" id="shelf-caption">
+                            <strong id="caption-title">SmartPemira-PoltekCWE</strong>
+                            <span id="caption-hint">Klik buku untuk menarik &amp; membaca README proyek</span>
+                        </div>
+                    </div>
+
+                    <!-- Book README / Documentation Reader Overlay -->
+                    <article class="book-reader" id="book-reader" hidden aria-live="polite">
+                        <div class="reader-topbar">
+                            <div class="reader-path">
+                                <span class="reader-badge" id="reader-vol">README.md · VOL. 01</span>
+                                <span class="reader-endpoint" id="reader-endpoint">GET /api/projects/1</span>
+                            </div>
+                            <div class="reader-controls">
+                                <button type="button" class="btn-json-toggle" id="reader-json-btn">Inspeksi JSON &nearr;</button>
+                                <button type="button" class="btn-reader-close" id="btn-reader-close">Tutup Buku &times;</button>
+                            </div>
+                        </div>
+
+                        <div class="reader-spread">
+                            <div class="reader-page reader-left">
+                                <span class="reader-kicker">DOKUMENTASI PROYEK</span>
+                                <h3 class="reader-title" id="reader-title">Judul Proyek</h3>
+                                <div class="reader-section">
+                                    <h4>## Ringkasan &amp; Tujuan</h4>
+                                    <p id="reader-desc">Deskripsi proyek.</p>
+                                </div>
+                                <div class="reader-section">
+                                    <h4>## Arsitektur &amp; Integrasi</h4>
+                                    <p id="reader-arch">
+                                        Terintegrasi dengan <code>PortfolioService</code> dan diekspos melalui <code>ApiController</code> sebagai resource RESTful JSON.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="reader-page reader-right">
+                                <div class="reader-section">
+                                    <h4>## Stack &amp; Teknologi</h4>
+                                    <div class="reader-chips" id="reader-chips"></div>
+                                </div>
+                                <div class="reader-section">
+                                    <h4>## Endpoint API Terkait</h4>
+                                    <pre class="reader-cmd" id="reader-cmd">http GET :8080/api/projects/1</pre>
+                                </div>
+                                <div class="reader-json-box" id="reader-json-box" hidden>
+                                    <div class="json-head">
+                                        <span class="json-status" id="reader-json-status">GET /api/projects/1</span>
+                                        <button type="button" class="btn-json-close" id="reader-json-close">Tutup</button>
+                                    </div>
+                                    <pre class="json-pre" id="reader-json-pre">Memuat...</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Quick Add Project Form (POST /api/projects) -->
+                    <div class="add-book-modal" id="add-book-modal" hidden>
+                        <form class="add-book-form" id="add-book-form" novalidate>
+                            <div class="add-book-head">
+                                <div>
+                                    <span class="reader-kicker">TAMBAH BUKU BARU // POST /api/projects</span>
+                                    <h4>Tambah Proyek ke Rak</h4>
+                                </div>
+                                <button type="button" class="btn-reader-close" id="btn-add-close">Batal &times;</button>
+                            </div>
+                            <div class="add-grid">
+                                <div class="add-fg">
+                                    <label for="new-judul">Judul Proyek</label>
+                                    <input id="new-judul" name="judul" type="text" required placeholder="Misal: Sistem Absensi">
+                                </div>
+                                <div class="add-fg">
+                                    <label for="new-teknologi">Teknologi</label>
+                                    <input id="new-teknologi" name="teknologi" type="text" required placeholder="Misal: Spring Boot, PostgreSQL">
+                                </div>
+                            </div>
+                            <div class="add-fg">
+                                <label for="new-deskripsi">Deskripsi / README Ringkas</label>
+                                <textarea id="new-deskripsi" name="deskripsi" rows="2" required placeholder="Jelaskan fungsi dan tujuan proyek..."></textarea>
+                            </div>
+                            <div class="add-foot">
+                                <span class="add-status" id="add-book-status" role="status" aria-live="polite"></span>
+                                <button type="submit" class="btn-add-submit" id="btn-add-submit">Simpan ke Rak &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="flash" id="flash" aria-hidden="true"></div>
+            </div>
+
+            <!-- Clickable screen hit zone (disabled) -->
+            <div class="screen-hit" id="screen-hit" aria-hidden="true"></div>
+        </div>
+    </main>
+
+    <!-- Viewport-Pinned UI Layer -->
+    <div class="ui" id="ui">
+        <!-- 4 Physical Paper Nav Tags -->
+        <button type="button" class="tag t1 pre" id="btn-studio">my studio</button>
+        <button type="button" class="tag t2 pre" id="btn-portfolio">portfolio</button>
+        <button type="button" class="tag t3 pre" id="btn-dossier">skills &amp; edu</button>
+        <button type="button" class="tag t4 pre" id="btn-contact">contacts</button>
+
+        <!-- Centre Logo (case mode) -->
+        <button type="button" class="centre-logo" id="centre-logo">FELICH</button>
+
+        <!-- Mobile-only Hero Mirrors -->
+        <svg class="m-only m-wm pre" id="m-wm" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="mWmGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                    <stop offset="50%" stop-color="#f1f5f3" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#d7e6de" stop-opacity="0.3"/>
+                </linearGradient>
+            </defs>
+            <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mWmGrad)">FELICH</text>
+        </svg>
+        <div class="m-only m-script pre" id="m-script">software-engineer</div>
+        <div class="m-only m-badge pre" id="m-badge" aria-hidden="true"></div>
+
+        <!-- Scroll Hint -->
+        <div class="scroll-hint pre" id="scroll-hint">
+            <span class="drip-line" aria-hidden="true"><span class="drip-bead"></span></span>
+            <span>scroll into the work</span>
+        </div>
+
+        <!-- Case Mode UI: Punched Paper Ticket -->
+        <aside class="ticket" id="ticket" aria-label="Detail proyek aktif">
+            <span class="hole h-tl" aria-hidden="true"></span>
+            <span class="hole h-tr" aria-hidden="true"></span>
+            <span class="hole h-bl" aria-hidden="true"></span>
+            <span class="hole h-br" aria-hidden="true"></span>
+            <h2 id="ticket-title">SMARTPEMIRA</h2>
+            <div class="rows">
+                <div class="t-row" id="ticket-r1">PROYEK #1</div>
+                <div class="t-row" id="ticket-r2">D4 TRPL / PORTOFOLIO</div>
+                <div class="t-row" id="ticket-r3">SPRING BOOT</div>
+            </div>
+        </aside>
+
+        <!-- Case Mode UI: Left Description -->
+        <div class="case-desc" id="case-desc">
+            <div class="k" id="desc-key">// smartpemira</div>
+            <p id="desc-text">— deskripsi proyek.</p>
+            <div class="num" id="desc-num">01 / 03</div>
+            <div class="case-dots" id="case-dots" role="tablist" aria-label="Pilih proyek"></div>
+            <button type="button" class="btn-json-mobile" id="btn-json-mobile">Inspeksi JSON &nearr;</button>
+        </div>
+
+        <!-- Case Mode UI: Round Prev / Next Buttons -->
+        <button type="button" class="nav-case prev" id="btn-prev" aria-label="Proyek sebelumnya">
+            <span class="c">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5M11 6l-6 6 6 6"/>
+                </svg>
+            </span>
+            <span class="lbl">previous <br>case</span>
+        </button>
+
+        <button type="button" class="nav-case next" id="btn-next" aria-label="Proyek berikutnya">
+            <span class="c">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </span>
+            <span class="lbl">next <br>case</span>
+        </button>
+
+        <!-- Studio Sheet 1: Pendidikan & Keahlian (Mandatory Sections 2 & 3) -->
+        <section class="sheet-backdrop" id="sheet-dossier" aria-labelledby="dossier-heading" hidden>
+            <div class="sheet-card">
+                <span class="hole h-tl" aria-hidden="true"></span>
+                <span class="hole h-tr" aria-hidden="true"></span>
+                <div class="sheet-top">
+                    <div>
+                        <span class="sheet-kicker">STUDIO DOSSIER // 2026</span>
+                        <h2 id="dossier-heading">Pendidikan &amp; Keahlian</h2>
+                    </div>
+                    <button type="button" class="sheet-close" data-close-sheet aria-label="Tutup panel">Tutup &times;</button>
+                </div>
+
+                <p class="dossier-bio" th:text="${profile.deskripsiSingkat}">Deskripsi lengkap mahasiswa.</p>
+
+                <div class="sheet-grid">
+                    <div class="dossier-col">
+                        <h3>Pendidikan</h3>
+                        <ol class="edu-list">
+                            <li class="edu-item" th:each="item, iter : ${profile.pendidikan}">
+                                <span class="edu-num" th:text="'0' + ${iter.count}">01</span>
+                                <span th:text="${item}">Riwayat Pendidikan</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="dossier-col">
+                        <div class="skills-head">
+                            <h3>Keahlian</h3>
+                            <div class="skill-filters" role="group" aria-label="Filter keahlian">
+                                <button type="button" class="sf-btn is-active" data-skill-filter="all">Semua</button>
+                                <button type="button" class="sf-btn" data-skill-filter="Mahir">Mahir</button>
+                                <button type="button" class="sf-btn" data-skill-filter="Menengah">Menengah</button>
+                            </div>
+                        </div>
+                        <ul class="skills-list" id="skills-list">
+                            <li class="skill-item" th:each="skill : ${skills}" th:attr="data-level=${skill.tingkat}">
+                                <span class="skill-name" th:text="${skill.nama}">Java &amp; Spring Boot</span>
+                                <span class="skill-lvl" th:classappend="${skill.tingkat == 'Mahir'} ? ' is-mahir' : ''" th:text="${skill.tingkat}">Menengah</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Studio Sheet 2: Kontak & Form POST /api/contact (Mandatory Section 5) -->
+        <section class="sheet-backdrop" id="sheet-contact" aria-labelledby="contact-heading" hidden>
+            <div class="sheet-card sheet-contact-card">
+                <span class="hole h-tl" aria-hidden="true"></span>
+                <span class="hole h-tr" aria-hidden="true"></span>
+                <div class="sheet-top">
+                    <div>
+                        <span class="sheet-kicker">DIRECT DISPATCH // POST /api/contact</span>
+                        <h2 id="contact-heading">Kontak</h2>
+                    </div>
+                    <button type="button" class="sheet-close" data-close-sheet aria-label="Tutup panel">Tutup &times;</button>
+                </div>
+
+                <div class="sheet-grid contact-sheet-grid">
+                    <div class="dossier-col">
+                        <h3>Saluran Langsung</h3>
+                        <p class="contact-lead">
+                            Terbuka untuk diskusi proyek perangkat lunak, kolaborasi riset Edge AI, atau pengujian REST API.
+                        </p>
+                        <div class="contact-row-card">
+                            <div>
+                                <span class="c-lbl">EMAIL</span>
+                                <a class="c-val" th:href="'mailto:' + ${profile.email}" th:text="${profile.email}">felich@mhs.cwe.ac.id</a>
+                            </div>
+                            <button type="button" class="btn-copy" id="btn-copy-email" th:attr="data-copy=${profile.email}">Salin</button>
+                        </div>
+                        <div class="contact-row-card">
+                            <div>
+                                <span class="c-lbl">GITHUB</span>
+                                <a class="c-val" th:href="${profile.githubUrl}" th:text="${profile.githubUrl}" target="_blank" rel="noopener noreferrer">
+                                    https://github.com/felichpehagasaginting-code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="contact-form" class="contact-form" action="/api/contact" method="post" novalidate>
+                        <h3>Kirim Pesan</h3>
+                        <div class="fg">
+                            <label for="nama">Nama</label>
+                            <input id="nama" name="nama" type="text" required placeholder="Nama lengkap Anda">
+                        </div>
+                        <div class="fg">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" required placeholder="nama@contoh.com">
+                        </div>
+                        <div class="fg">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="3" required placeholder="Tulis pesan Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" id="contact-submit">Kirim ke /api/contact &rarr;</button>
+                        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script th:src="@{/js/main.js}" src="/js/main.js"></script>
+</body>
+</html>
