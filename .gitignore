@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Env & Python cache ###
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.neon
