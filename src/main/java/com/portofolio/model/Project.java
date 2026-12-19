@@ -1,15 +1,26 @@
 package com.portofolio.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
+@Entity
+@Table(name = "project")
 public class Project {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "Judul proyek tidak boleh kosong")
     private String judul;
 
     @NotBlank(message = "Deskripsi proyek tidak boleh kosong")
+    @Column(length = 2000)
     private String deskripsi;
 
     @NotBlank(message = "Teknologi proyek tidak boleh kosong")

@@ -7,7 +7,14 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.context.ActiveProfiles;
+import com.portofolio.config.SeedDataInitializer;
+import com.portofolio.repository.ContactMessageRepository;
+import com.portofolio.repository.ProfileRepository;
+import com.portofolio.repository.ProjectRepository;
+import com.portofolio.repository.SkillRepository;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -21,10 +28,26 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 class PortofolioWebApplicationTests {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private ContactMessageRepository contactMessageRepository;
+
+    @Autowired
+    private SeedDataInitializer seedDataInitializer;
+
+    @Autowired
+    private ProfileRepository profileRepository;
+
+    @Autowired
+    private SkillRepository skillRepository;
+
+    @Autowired
+    private ProjectRepository projectRepository;
 
     @Test
     void homePageRendersAllPortfolioSections() throws Exception {
@@ -172,5 +195,42 @@ class PortofolioWebApplicationTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(invalidContact))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void contactMessageIsPersistedInDatabase() throws Exception {
+        String validContact = """
+                {
+                  "nama": "Siti",
+                  "email": "siti.persist@example.com",
+                  "pesan": "Pesan uji persistensi"
+                }
+                """;
+
+        mockMvc.perform(post("/api/contact")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(validContact))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isNumber());
+
+        assertThat(contactMessageRepository.findAll())
+                .anyMatch(m -> "siti.persist@example.com".equals(m.getEmail())
+                        && "Pesan uji persistensi".equals(m.getPesan()));
+    }
+
+    @Test
+    void seedDataRunsOnlyOnceAndKeepsExistingRows() throws Exception {
+        long profileCount = profileRepository.count();
+        long skillCount = skillRepository.count();
+        long projectCount = projectRepository.count();
+
+        seedDataInitializer.run(null);
+
+        assertThat(profileCount).isEqualTo(1);
+        assertThat(skillCount).isEqualTo(6);
+        assertThat(projectCount).isGreaterThanOrEqualTo(3);
+        assertThat(profileRepository.count()).isEqualTo(profileCount);
+        assertThat(skillRepository.count()).isEqualTo(skillCount);
+        assertThat(projectRepository.count()).isEqualTo(projectCount);
     }
 }

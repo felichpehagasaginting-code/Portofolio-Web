@@ -15,15 +15,33 @@ Aplikasi web portofolio pribadi berbasis **Spring Boot MVC (Thymeleaf)** dan **R
   - `spring-boot-starter-webmvc`
   - `spring-boot-starter-thymeleaf`
   - `spring-boot-starter-validation`
-- Penyimpanan in-memory (`List`) di `PortfolioService`
+- Database: PostgreSQL cloud (Neon) via `spring-boot-starter-data-jpa` + Flyway (`src/main/resources/db/migration/`)
+- Test: H2 in-memory mode PostgreSQL (`application-test.properties`), tidak butuh koneksi Neon
+
+## Konfigurasi Database (Neon Postgres)
+
+Project sudah di-link ke Neon (`neon link`): `.neon` menyimpan org/project/branch, dan `neon env pull` menulis kredensial ke `.env.local` (keduanya git-ignored). `application.properties` mengimpor `.env.local` otomatis (`spring.config.import=optional:file:.env.local[.properties]`), dan `.env.local` berisi `DB_URL`, `DB_USER`, `DB_PASSWORD` yang diturunkan dari `DATABASE_URL` Neon.
+
+Untuk mesin lain / deploy, set environment variable berikut (jangan commit nilainya; lihat `.env.example`):
+
+| Variabel | Contoh |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://<host>-pooler.<region>.aws.neon.tech/<db>?sslmode=require` |
+| `DB_USER` | user dari dashboard Neon |
+| `DB_PASSWORD` | password dari dashboard Neon |
+
+Schema dibuat otomatis oleh Flyway saat aplikasi start. Data awal (profil, 6 keahlian, 3 proyek) di-seed sekali oleh `SeedDataInitializer` hanya jika tabel masih kosong.
 
 ## Cara Menjalankan Aplikasi
 
-Pastikan `JAVA_HOME` mengarah ke JDK 21+ (atau JDK 17+), lalu jalankan dari root proyek:
+Pastikan `JAVA_HOME` mengarah ke JDK 21+ (atau JDK 17+) dan env `DB_URL`, `DB_USER`, `DB_PASSWORD` sudah di-set, lalu jalankan dari root proyek:
 
 ```powershell
 # PowerShell (Windows)
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"
+$env:DB_URL = "jdbc:postgresql://<host>-pooler.<region>.aws.neon.tech/<db>?sslmode=require"
+$env:DB_USER = "<user>"
+$env:DB_PASSWORD = "<password>"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -37,6 +55,8 @@ Aplikasi berjalan di `http://localhost:8080`.
 > **Catatan:** Jika port `8080` sedang dipakai oleh layanan lain di mesin lokal, hentikan layanan tersebut atau jalankan sementara dengan override port, misalnya `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"`.
 
 ## Menjalankan Pengujian (Unit & Integration Test)
+
+Test memakai H2 in-memory (profil `test`), jadi tidak perlu env database.
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"
